@@ -1,8 +1,8 @@
-const { createContext, useState, useContext } = require("react");
+import { createContext, useContext, useState } from 'react'
 
-const authContext = createContext(null)
+const AuthContext = createContext(null)
 
-export function Authprovider({ children }) {
+export function AuthProvider({ children }) {
     // Ao abri o Site, tenta recuperar o usuario salvo do navegador
     const [usuario, SetUsuario] = useState(() => {
         const salvo = localStorage.getItem('usuario')
