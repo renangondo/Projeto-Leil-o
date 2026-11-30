@@ -9,7 +9,7 @@ export default function login() {
     const [erro, setErro] = useState('')
     const [carregando, setCarregando] = useState(false)
 
-    const [usuario, entrar] = useAuth()
+    const { usuario, entrar } = useAuth()
     const navigate = useNavigate()
 
     // Se já está logado, não faz sentido ver a tela de login

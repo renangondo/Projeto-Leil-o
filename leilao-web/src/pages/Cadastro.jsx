@@ -11,7 +11,7 @@ export default function Cadastro() {
     const [erro, setErro] = useState('')
     const [carregando, setCarregando] = useState(false)
 
-    const [usuario, entrar] = useAuth()
+    const {usuario, entrar} = useAuth()
     const navigate = useNavigate
 
     if (usuario) {
