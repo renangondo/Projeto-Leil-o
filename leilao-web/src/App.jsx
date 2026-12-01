@@ -11,6 +11,7 @@ export default function App() {
       <Route path='/cadastro' element={<Cadastro/>}/>
 
       <Route path='/' element={<RotaPrivada><Home/></RotaPrivada>}/>
+      <Route path='/carros/:id' element={<RotaPrivada><CarroDetalhe /></RotaPrivada>}></Route>
 
       {/* Qualquer endereço desconhecido volta para a Home */}
       <Route path="*" element={<Navigate to="/" replace />} />
