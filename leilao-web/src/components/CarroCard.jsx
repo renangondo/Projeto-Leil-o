@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { formatarData, formatarMoeda } from '../utils/formatar'
 
 export default function CarroCard({ carro }) {
-    const valorAtual = carro.maiorLance ?? carro.LanceInicial
+    const valorAtual = carro.maiorLance ?? carro.lanceInicial
 
     return (
         <Link to={`/carros/${carro.id}`} className="card-carro">
