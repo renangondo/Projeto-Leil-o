@@ -389,3 +389,78 @@ textarea:focus {
     padding: 14px 16px;
   }
 }
+
+/* ---------- Navegação do Header ---------- */
+.header-esquerda {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.header-nav a {
+  color: #d1d5db;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.header-nav a:hover {
+  background: #1f2937;
+  color: #fff;
+}
+
+.header-nav a.active {
+  background: var(--cor-primaria);
+  color: var(--escuro);
+}
+
+/* ---------- Formulário de anunciar ---------- */
+.form-card {
+  max-width: 700px;
+  background: #fff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.previa-foto {
+  height: 220px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+
+.previa-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .form-linha {
+    grid-template-columns: 1fr;
+  }
+
+  .header-esquerda {
+    gap: 12px;
+  }
+
+  .header-usuario span {
+    display: none;
+  }
+}
