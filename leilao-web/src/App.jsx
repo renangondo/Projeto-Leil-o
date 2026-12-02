@@ -3,6 +3,7 @@ import RotaPrivada from './components/RotaPrivada'
 import Login from './pages/Login'
 import Cadastro from './pages/Cadastro'
 import Home from './pages/Home'
+import CarroDetalhe from './pages/CarroDetalhes'
 
 export default function App() {
   return (
