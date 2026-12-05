@@ -9,7 +9,7 @@ import com.leilao.leilao_api.entity.Lance;
 
 public interface  LanceRepository extends JpaRepository<Lance, Long> {
     
-    // Todos os lances de um carro, do maior para o menos
+    // Todos os lances de um carro, do maior para o menor
     List<Lance> findByCarroIdOrderByValorDesc(Long carroId);
 
     // maior lance de um carro (
