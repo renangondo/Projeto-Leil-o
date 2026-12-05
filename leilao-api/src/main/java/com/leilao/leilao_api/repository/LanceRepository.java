@@ -17,4 +17,6 @@ public interface  LanceRepository extends JpaRepository<Lance, Long> {
 
     // Quantidade de lances de um carro
     long countByCarroId(Long carroId);
+
+    boolean existsByUsuarioId(Long usuarioId);
 }
