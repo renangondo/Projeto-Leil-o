@@ -1,5 +1,11 @@
 package com.leilao.leilao_api.service;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
 import com.leilao.leilao_api.dto.CadastroRequest;
 import com.leilao.leilao_api.dto.LoginRequest;
 import com.leilao.leilao_api.dto.UsuarioResponse;
@@ -7,11 +13,6 @@ import com.leilao.leilao_api.dto.UsuarioUpdateRequest;
 import com.leilao.leilao_api.entity.Usuario;
 import com.leilao.leilao_api.repository.LanceRepository;
 import com.leilao.leilao_api.repository.UsuarioRepository;
-import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class UsuarioService {

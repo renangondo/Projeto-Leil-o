@@ -58,6 +58,10 @@ public class Usuario {
         this.senha = senha;
     }
 
+    public void setNome(String trim) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
     
 
 }
