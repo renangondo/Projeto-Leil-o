@@ -7,63 +7,32 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-@Entity 
+@Entity
 @Table(name = "usuario")
 public class Usuario {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length=100)
+    @Column(nullable = false, length = 100)
     private String nome;
 
-    @Column(nullable=false, unique=true, length=100)
+    @Column(nullable = false, unique = true, length = 150)
     private String email;
 
-    @Column(nullable=false)
+    @Column(nullable = false)
     private String senha;
 
-    // GETTERS E SETTERS
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public Long getId() {
-        return id;
-    }
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-    ///////////////////////////////
-    public String getNome() {
-        return nome;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public void setName(String nome) {
-        this.nome = nome;
-    }
-    ///////////////////////////////
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-    ///////////////////////////////
-    public String getSenha() {
-        return senha;
-    }
-
-    public void setSenha(String senha) {
-        this.senha = senha;
-    }
-
-    public void setNome(String trim) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    
-
+    public String getSenha() { return senha; }
+    public void setSenha(String senha) { this.senha = senha; }
 }
-
-
