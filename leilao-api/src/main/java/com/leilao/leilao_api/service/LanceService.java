@@ -54,7 +54,7 @@ public class LanceService {
         Usuario usuario = usuarioRepository.findById(usuarioId)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado"));
 
-        Optional<Lance> maiorLance = lanceRepository.findFistByCarroIdOrderByValorDesc(carroId);
+        Optional<Lance> maiorLance = lanceRepository.findFirstByCarroIdOrderByValorDesc(carroId);
 
         if (maiorLance.isEmpty()) {
             // O primeiro lance precisa ser >= lance inicial

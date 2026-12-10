@@ -13,7 +13,7 @@ public interface  LanceRepository extends JpaRepository<Lance, Long> {
     List<Lance> findByCarroIdOrderByValorDesc(Long carroId);
 
     // maior lance de um carro (
-    Optional<Lance> findFistByCarroIdOrderByValorDesc(Long carroId);
+    Optional<Lance> findFirstByCarroIdOrderByValorDesc(Long carroId);
 
     // Quantidade de lances de um carro
     long countByCarroId(Long carroId);

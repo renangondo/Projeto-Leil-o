@@ -57,7 +57,7 @@ public class CarroService {
 
     // Converte a entidade Carro na resposta, calculando os dados do leilão
     private CarroResponse paraResposta(Carro carro) {
-        Optional<Lance> maiorLance = lanceRepository.findFistByCarroIdOrderByValorDesc(carro.getId());
+        Optional<Lance> maiorLance = lanceRepository.findFirstByCarroIdOrderByValorDesc(carro.getId());
         long totalLances = lanceRepository.countByCarroId(carro.getId());
 
         return new CarroResponse(
