@@ -8,6 +8,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -38,6 +40,10 @@ public class Carro {
 
     @Column(nullable = false)
     private LocalDateTime dataEncerramento;
+
+    @ManyToOne
+    @JoinColumn(name = "vendedor_id")
+    private Usuario vendedor;
 
     //GETTEES e SETTERS
 
@@ -109,5 +115,9 @@ public class Carro {
         return LocalDateTime.now().isAfter(dataEncerramento);
     }
 
+    public Usuario getVendedor() { return vendedor; }
+
+    
+    public void setVendedor(Usuario vendedor) { this.vendedor = vendedor; }
 
 }

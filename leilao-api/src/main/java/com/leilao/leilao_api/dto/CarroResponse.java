@@ -15,5 +15,7 @@ public record CarroResponse(
         BigDecimal maiorLance,
         String usuarioMaiorLance,
         long totalLances,
-        boolean encerrado
+        boolean encerrado,
+        Long vendedorId,
+        String vendedorNome
 ) {}
