@@ -3,29 +3,39 @@ import { createContext, useContext, useState } from 'react'
 const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
-    // Ao abri o Site, tenta recuperar o usuario salvo do navegador
-    const [usuario, SetUsuario] = useState(() => {
-        const salvo = localStorage.getItem('usuario')
-        return salvo ? JSON.parse(salvo) : null // IF e ELSE
-    })
+  // Só considera logado se tiver o usuário E o token salvos
+  const [usuario, setUsuario] = useState(() => {
+    const salvo = localStorage.getItem('usuario')
+    const token = localStorage.getItem('token')
+    return salvo && token ? JSON.parse(salvo) : null
+  })
 
-    function entrar (dadosUsuario) {
-        localStorage.setItem('usuario', JSON.stringify(dadosUsuario))
-        SetUsuario(dadosUsuario)
-    }
+  // Recebe a resposta do login/cadastro: { token, usuario }
+  function entrar({ token, usuario }) {
+    localStorage.setItem('token', token)
+    localStorage.setItem('usuario', JSON.stringify(usuario))
+    setUsuario(usuario)
+  }
 
-    function sair () {
-        localStorage.removeItem('usuario')
-        SetUsuario(null)
-    }
+  // Usado pela Minha Conta: atualiza só os dados, o token continua o mesmo
+  function atualizarUsuario(dados) {
+    localStorage.setItem('usuario', JSON.stringify(dados))
+    setUsuario(dados)
+  }
 
-     return (
-    <AuthContext.Provider value={{ usuario, entrar, sair }}>
+  function sair() {
+    localStorage.removeItem('token')
+    localStorage.removeItem('usuario')
+    setUsuario(null)
+  }
+
+  return (
+    <AuthContext.Provider value={{ usuario, entrar, atualizarUsuario, sair }}>
       {children}
     </AuthContext.Provider>
   )
 }
 
 export function useAuth() {
-    return useContext(AuthContext)
+  return useContext(AuthContext)
 }

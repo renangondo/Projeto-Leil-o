@@ -44,7 +44,6 @@ export default function CarroDetalhe() {
 
     try {
       await api.post(`/carros/${id}/lances`, {
-        usuarioId: usuario.id,
         valor: Number(valor),
       })
       setSucesso('Lance registrado com sucesso!')

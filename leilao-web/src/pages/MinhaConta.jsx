@@ -5,7 +5,7 @@ import api, { mensagemDeErro } from '../services/api'
 import { useAuth } from '../context/AuthContext'
 
 export default function MinhaConta() {
-  const { usuario, entrar, sair } = useAuth()
+  const { usuario, atualizarUsuario, sair } = useAuth()
   const navigate = useNavigate()
 
   // O formulário já começa preenchido com os dados do usuário logado
@@ -38,12 +38,14 @@ export default function MinhaConta() {
 
     setSalvando(true)
     try {
-      const resposta = await api.put(`/usuarios/${usuario.id}`, {
+      const resposta = await api.put('/usuarios/me', {
         nome: form.nome,
         email: form.email,
         senhaAtual: form.senhaAtual || null,
         novaSenha: form.novaSenha || null,
       })
+
+      atualizarUsuario(resposta.data)
 
       entrar(resposta.data) // atualiza o usuário no Context e no localStorage
       setForm({ ...form, senhaAtual: '', novaSenha: '', confirmarSenha: '' })
@@ -64,7 +66,7 @@ export default function MinhaConta() {
     if (!confirmou) return
 
     try {
-      await api.delete(`/usuarios/${usuario.id}`)
+      await api.delete('/usuarios/me')
       sair()
       navigate('/login')
     } catch (error) {

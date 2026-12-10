@@ -1,9 +1,10 @@
 package com.leilao.leilao_api.controller;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,19 +27,24 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-    @GetMapping("/{id}")
-    public UsuarioResponse buscarPorId(@PathVariable Long id) {
-        return usuarioService.buscarPorId(id);
+    @GetMapping("/me")
+    public UsuarioResponse meusDados(@AuthenticationPrincipal Jwt jwt) {
+        return usuarioService.buscarPorId(idDoToken(jwt));
     }
 
-    @PutMapping("/{id}")
-    public UsuarioResponse atualizar(@PathVariable Long id, @RequestBody @Valid UsuarioUpdateRequest dados) {
-        return usuarioService.atualizar(id, dados);
+    @PutMapping("/me")
+    public UsuarioResponse atualizar(@AuthenticationPrincipal Jwt jwt,
+                                     @RequestBody @Valid UsuarioUpdateRequest dados) {
+        return usuarioService.atualizar(idDoToken(jwt), dados);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/me")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void excluir(@PathVariable Long id) {
-        usuarioService.excluir(id);
+    public void excluir(@AuthenticationPrincipal Jwt jwt) {
+        usuarioService.excluir(idDoToken(jwt));
+    }
+
+    private Long idDoToken(Jwt jwt) {
+        return Long.valueOf(jwt.getSubject());
     }
 }
