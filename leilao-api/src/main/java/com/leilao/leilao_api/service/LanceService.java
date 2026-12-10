@@ -42,7 +42,7 @@ public class LanceService {
     }
 
     @Transactional // Uma unica operação no banco
-    public LanceResponse darLance(Long carroId, LanceRequest dados) {
+    public LanceResponse darLance(Long carroId, Long usuarioId, LanceRequest dados) {
         //O carro precisa existir
         Carro carro = carroService.buscarEntidade(carroId);
 
@@ -51,8 +51,8 @@ public class LanceService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Este leilão já foi encerrado");
         }
 
-        Usuario usuario = usuarioRepository.findById(dados.usuarioId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado"));
+        Usuario usuario = usuarioRepository.findById(usuarioId)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado"));
 
         Optional<Lance> maiorLance = lanceRepository.findFistByCarroIdOrderByValorDesc(carroId);
 
