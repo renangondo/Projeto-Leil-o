@@ -1,7 +1,6 @@
 package com.leilao.leilao_api.controller;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -10,29 +9,35 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.leilao.leilao_api.dto.CadastroRequest;
 import com.leilao.leilao_api.dto.LoginRequest;
+import com.leilao.leilao_api.dto.LoginResponse;
 import com.leilao.leilao_api.dto.UsuarioResponse;
+import com.leilao.leilao_api.service.TokenService;
 import com.leilao.leilao_api.service.UsuarioService;
 
 import jakarta.validation.Valid;
-@CrossOrigin(origins = "http://localhost:5173")
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
     private final UsuarioService usuarioService;
+    private final TokenService tokenService;
 
-    public AuthController(UsuarioService usuarioService) {
+    public AuthController(UsuarioService usuarioService, TokenService tokenService) {
         this.usuarioService = usuarioService;
+        this.tokenService = tokenService;
     }
 
     @PostMapping("/cadastro")
     @ResponseStatus(HttpStatus.CREATED)
-    public UsuarioResponse cadastrar(@RequestBody @Valid CadastroRequest dados) {
-        return usuarioService.cadastrar(dados);
+    public LoginResponse cadastrar(@RequestBody @Valid CadastroRequest dados) {
+        UsuarioResponse usuario = usuarioService.cadastrar(dados);
+        return new LoginResponse(tokenService.gerarToken(usuario), usuario);
     }
 
     @PostMapping("/login")
-    public UsuarioResponse login(@RequestBody @Valid LoginRequest dados) {
-        return usuarioService.login(dados);
+    public LoginResponse login(@RequestBody @Valid LoginRequest dados) {
+        UsuarioResponse usuario = usuarioService.login(dados);
+        return new LoginResponse(tokenService.gerarToken(usuario), usuario);
     }
 }
