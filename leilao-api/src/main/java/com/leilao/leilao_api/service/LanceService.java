@@ -51,6 +51,11 @@ public class LanceService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Este leilão já foi encerrado");
         }
 
+        // Regra 6: o dono do anúncio não pode dar lance no próprio carro
+        if (carro.getVendedor() != null && carro.getVendedor().getId().equals(usuarioId)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Você não pode dar lance no seu próprio anúncio");
+}
+
         Usuario usuario = usuarioRepository.findById(usuarioId)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado"));
 

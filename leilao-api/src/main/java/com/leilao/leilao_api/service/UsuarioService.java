@@ -11,6 +11,7 @@ import com.leilao.leilao_api.dto.LoginRequest;
 import com.leilao.leilao_api.dto.UsuarioResponse;
 import com.leilao.leilao_api.dto.UsuarioUpdateRequest;
 import com.leilao.leilao_api.entity.Usuario;
+import com.leilao.leilao_api.repository.CarroRepository;
 import com.leilao.leilao_api.repository.LanceRepository;
 import com.leilao.leilao_api.repository.UsuarioRepository;
 
@@ -19,11 +20,15 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final LanceRepository lanceRepository;
+    private final CarroRepository carroRepository;
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    public UsuarioService(UsuarioRepository usuarioRepository, LanceRepository lanceRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository,
+                      LanceRepository lanceRepository,
+                      CarroRepository carroRepository) {
         this.usuarioRepository = usuarioRepository;
         this.lanceRepository = lanceRepository;
+        this.carroRepository = carroRepository;
     }
 
     public UsuarioResponse cadastrar(CadastroRequest dados) {
@@ -90,6 +95,11 @@ public class UsuarioService {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "Não é possível excluir a conta: você já participou de leilões");
         }
+
+        if (carroRepository.existsByVendedorId(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                "Exclua seus anúncios antes de excluir a conta");
+}
 
         usuarioRepository.delete(usuario);
     }
