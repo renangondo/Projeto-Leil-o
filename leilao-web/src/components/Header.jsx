@@ -18,6 +18,7 @@ export default function Header() {
         <nav className="header-nav">
           <NavLink to="/" end>Leilões</NavLink>
           <NavLink to="/carros/novo">+ Anunciar carro</NavLink>
+          <NavLink to="/minha-conta">Minha conta</NavLink>
         </nav>
       </div>
 
