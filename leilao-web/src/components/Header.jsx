@@ -5,6 +5,14 @@ export default function Header() {
   const { usuario, sair } = useAuth()
   const navigate = useNavigate()
 
+  // "Renan Luiz Gondo" → "RL"
+  const iniciais = (usuario?.nome ?? '')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((parte) => parte[0].toUpperCase())
+    .join('')
+
   function handleSair() {
     sair()
     navigate('/login')
@@ -19,12 +27,14 @@ export default function Header() {
           <NavLink to="/" end>Leilões</NavLink>
           <NavLink to="/carros/novo">+ Anunciar carro</NavLink>
           <NavLink to="/meus-anuncios">Meus anúncios</NavLink>
-          <NavLink to="/minha-conta">Minha conta</NavLink>
         </nav>
       </div>
 
       <div className="header-usuario">
-        <span>Olá, <strong>{usuario?.nome}</strong></span>
+        <Link to="/minha-conta" className="avatar-link" title="Minha conta">
+          <div className="avatar">{iniciais}</div>
+          <span className="avatar-nome">{usuario?.nome}</span>
+        </Link>
         <button className="btn btn-secundario" onClick={handleSair}>Sair</button>
       </div>
     </header>
