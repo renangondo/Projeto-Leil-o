@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import Header from '../components/Header'
 import CarroCard from '../components/CarroCard'
 import api, { mensagemDeErro } from '../services/api'
+import { Link } from 'react-router-dom'
+import CardSkeleton from '../components/CardSkeleton'
 
 const FILTROS_INICIAIS = {
   busca: '',
@@ -74,7 +76,13 @@ export default function Home() {
     <>
       <Header />
       <main className="container">
-        <h1 className="titulo-pagina">Leilões de carros</h1>
+        <section className="hero">
+          <div>
+            <h1>Encontre o carro dos seus sonhos 🚗</h1>
+            <p>Dê seus lances, acompanhe a contagem regressiva e garanta o melhor negócio.</p>
+          </div>
+          <Link to="/carros/novo" className="btn btn-primario">+ Anunciar meu carro</Link>
+        </section>
 
         {/* ---------- Barra de filtros ---------- */}
         <div className="filtros">
@@ -137,10 +145,10 @@ export default function Home() {
           </div>
         )}
 
-        <div className={`grade-carros ${carregando ? 'carregando' : ''}`}>
-          {resultado.itens.map((carro) => (
-            <CarroCard key={carro.id} carro={carro} />
-          ))}
+        <div className={`grade-carros ${carregando && resultado.itens.length > 0 ? 'carregando' : ''}`}>
+          {carregando && resultado.itens.length === 0
+            ? Array.from({ length: TAMANHO_PAGINA }).map((_, i) => <CardSkeleton key={i} />)
+            : resultado.itens.map((carro) => <CarroCard key={carro.id} carro={carro} />)}
         </div>
 
         {/* ---------- Paginação ---------- */}
