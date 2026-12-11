@@ -539,3 +539,121 @@ textarea:focus {
     overflow-x: auto;
   }
 }
+
+/* ---------- Filtros da Home ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+}
+
+.filtros input,
+.filtros select {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+}
+
+.filtros input[type='number'] {
+  width: 170px;
+}
+
+.filtro-busca {
+  flex: 1;
+  min-width: 220px;
+}
+
+.resultado-contagem {
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.vazio {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: var(--cinza);
+}
+
+.grade-carros.carregando {
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+/* ---------- Paginação ---------- */
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.btn-claro {
+  background: #fff;
+  color: var(--texto);
+  border: 1px solid #d1d5db;
+}
+
+.btn-claro:hover:not(:disabled) {
+  background: #f9fafb;
+}
+
+/* ---------- Contagem regressiva ---------- */
+.card-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.contagem {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.contagem.urgente {
+  background: #fee2e2;
+  color: var(--erro);
+  animation: piscar 1s infinite;
+}
+
+.contagem.encerrada {
+  background: #fee2e2;
+  color: var(--erro);
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.linha-contagem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+@media (max-width: 768px) {
+  .filtros input[type='number'],
+  .filtros select {
+    width: 100%;
+  }
+}

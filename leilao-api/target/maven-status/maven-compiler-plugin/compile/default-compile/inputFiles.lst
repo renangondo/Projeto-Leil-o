@@ -11,6 +11,7 @@ C:\Users\Usuário\Desktop\Facul\SpringBoot\Leilao-PW\leilao-api\src\main\java\co
 C:\Users\Usuário\Desktop\Facul\SpringBoot\Leilao-PW\leilao-api\src\main\java\com\leilao\leilao_api\dto\LanceResponse.java
 C:\Users\Usuário\Desktop\Facul\SpringBoot\Leilao-PW\leilao-api\src\main\java\com\leilao\leilao_api\dto\LoginRequest.java
 C:\Users\Usuário\Desktop\Facul\SpringBoot\Leilao-PW\leilao-api\src\main\java\com\leilao\leilao_api\dto\LoginResponse.java
+C:\Users\Usuário\Desktop\Facul\SpringBoot\Leilao-PW\leilao-api\src\main\java\com\leilao\leilao_api\dto\PaginaResponse.java
 C:\Users\Usuário\Desktop\Facul\SpringBoot\Leilao-PW\leilao-api\src\main\java\com\leilao\leilao_api\dto\UsuarioResponse.java
 C:\Users\Usuário\Desktop\Facul\SpringBoot\Leilao-PW\leilao-api\src\main\java\com\leilao\leilao_api\dto\UsuarioUpdateRequest.java
 C:\Users\Usuário\Desktop\Facul\SpringBoot\Leilao-PW\leilao-api\src\main\java\com\leilao\leilao_api\entity\Carro.java

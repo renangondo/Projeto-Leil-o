@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { formatarData, formatarMoeda } from '../utils/formatar'
+import Contagem from './Contagem'
 
 export default function CarroCard({ carro }) {
     const valorAtual = carro.maiorLance ?? carro.lanceInicial
@@ -25,7 +26,10 @@ export default function CarroCard({ carro }) {
                 <p className="card-valor">{formatarMoeda(valorAtual)}</p>
 
                 <p className="texto-cinza pequeno">
-                    {carro.totalLances} lance(s) · termina em {formatarData(carro.dataEncerramento)}
+                    <div className="card-rodape">
+                        <span className="texto-cinza pequeno">{carro.totalLances} lance(s)</span>
+                        {!carro.encerrado && <Contagem data={carro.dataEncerramento} />}
+                    </div>
                 </p>
             </div>
 

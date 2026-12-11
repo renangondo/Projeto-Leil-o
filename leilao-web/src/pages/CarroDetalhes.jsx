@@ -4,6 +4,7 @@ import Header from '../components/Header'
 import api, { mensagemDeErro } from '../services/api'
 import { useAuth } from '../context/AuthContext'
 import { formatarData, formatarMoeda } from '../utils/formatar'
+import Contagem from '../components/Contagem'
 
 export default function CarroDetalhe() {
   const { id } = useParams() // pega o id da URL: /carros/3 → "3"
@@ -119,6 +120,11 @@ export default function CarroDetalhe() {
               <p className="valor-destaque">{formatarMoeda(valorAtual)}</p>
               {carro.usuarioMaiorLance && (
                 <p>Maior lance de <strong>{carro.usuarioMaiorLance}</strong></p>
+              )}
+              {!carro.encerrado && (
+                <p className="linha-contagem">
+                  Termina em: <Contagem data={carro.dataEncerramento} onEncerrar={carregarDados} />
+                </p>
               )}
               <p className="texto-cinza pequeno">
                 {carro.totalLances} lance(s) · {carro.encerrado ? 'Encerrado em' : 'Termina em'}{' '}
