@@ -1,8 +1,13 @@
 package com.leilao.leilao_api.service;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -10,6 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.leilao.leilao_api.dto.CarroRequest;
 import com.leilao.leilao_api.dto.CarroResponse;
+import com.leilao.leilao_api.dto.PaginaResponse;
 import com.leilao.leilao_api.entity.Carro;
 import com.leilao.leilao_api.entity.Lance;
 import com.leilao.leilao_api.entity.Usuario;
@@ -32,8 +38,41 @@ public class CarroService {
         this.usuarioRepository = usuarioRepository;
     }
 
-    public List<CarroResponse> listar() {
-        return carroRepository.findAll().stream().map(this::paraResposta).toList();
+    // Busca com filtros, ordenação e paginação (usada na Home)
+    public PaginaResponse<CarroResponse> buscar(String busca, String status,
+                                                BigDecimal precoMin, BigDecimal precoMax,
+                                                String ordenar, int pagina, int tamanho) {
+
+        // Texto vazio conta como "sem busca"
+        String termo = (busca == null || busca.isBlank()) ? null : busca.trim();
+
+        // "abertos" → true | "encerrados" → false | qualquer outra coisa → null (todos)
+        Boolean abertos = switch (status == null ? "" : status) {
+            case "abertos" -> true;
+            case "encerrados" -> false;
+            default -> null;
+        };
+
+        Sort ordem = switch (ordenar == null ? "" : ordenar) {
+            case "encerramento" -> Sort.by("dataEncerramento").ascending();
+            case "menorPreco" -> Sort.by("lanceInicial").ascending();
+            case "maiorPreco" -> Sort.by("lanceInicial").descending();
+            default -> Sort.by("id").descending(); // mais recentes
+        };
+
+        // Proteção: no mínimo 1 e no máximo 50 por página
+        int tamanhoSeguro = Math.min(Math.max(tamanho, 1), 50);
+        PageRequest paginacao = PageRequest.of(Math.max(pagina, 0), tamanhoSeguro, ordem);
+
+        Page<Carro> resultado = carroRepository.buscar(termo, abertos, precoMin, precoMax,
+                LocalDateTime.now(), paginacao);
+
+        return new PaginaResponse<>(
+                resultado.getContent().stream().map(this::paraResposta).toList(),
+                resultado.getNumber(),
+                resultado.getTotalPages(),
+                resultado.getTotalElements()
+        );
     }
 
     public List<CarroResponse> listarDoVendedor(Long usuarioId) {

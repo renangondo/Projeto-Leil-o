@@ -12,12 +12,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.leilao.leilao_api.dto.CarroRequest;
 import com.leilao.leilao_api.dto.CarroResponse;
 import com.leilao.leilao_api.service.CarroService;
+import com.leilao.leilao_api.dto.PaginaResponse;
+import java.math.BigDecimal;
 
 import jakarta.validation.Valid;
 
@@ -32,8 +35,16 @@ public class CarroController {
     }
 
     @GetMapping
-    public List<CarroResponse> listar() {
-        return carroService.listar();
+    public PaginaResponse<CarroResponse> listar(
+        @RequestParam(required = false) String busca,
+        @RequestParam(required = false) String status,
+        @RequestParam(required = false) BigDecimal precoMin,
+        @RequestParam(required = false) BigDecimal precoMax,
+        @RequestParam(defaultValue = "recentes") String ordenar,
+        @RequestParam(defaultValue = "0") int pagina,
+        @RequestParam(defaultValue = "6") int tamanho) {
+
+        return carroService.buscar(busca, status, precoMin, precoMax, ordenar, pagina, tamanho);
     }
 
     @GetMapping("/meus")
