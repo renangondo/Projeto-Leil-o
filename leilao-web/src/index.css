@@ -494,3 +494,48 @@ textarea:focus {
 .btn-perigo:hover {
   background: #b91c1c;
 }
+
+/* ---------- Meus anúncios ---------- */
+.cabecalho-pagina {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.cabecalho-pagina .btn {
+  text-decoration: none;
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.acoes a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-perigo {
+  background: none;
+  border: none;
+  color: var(--erro);
+  font-weight: 600;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link-perigo:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .tabela {
+    display: block;
+    overflow-x: auto;
+  }
+}

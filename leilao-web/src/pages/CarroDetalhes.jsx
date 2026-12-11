@@ -80,6 +80,7 @@ export default function CarroDetalhe() {
   }
 
   const valorAtual = carro.maiorLance ?? carro.lanceInicial
+  const ehDono = usuario && carro.vendedorId === usuario.id
   const dicaLance = carro.maiorLance
     ? `Seu lance deve ser maior que ${formatarMoeda(carro.maiorLance)}`
     : `Lance mínimo: ${formatarMoeda(carro.lanceInicial)}`
@@ -107,6 +108,10 @@ export default function CarroDetalhe() {
             <h1>{carro.marca} {carro.modelo}</h1>
             <p className="texto-cinza">Ano {carro.ano}</p>
 
+            {carro.vendedorNome && (
+              <p className="texto-cinza">Anunciado por <strong>{carro.vendedorNome}</strong></p>
+            )}
+
             {carro.descricao && <p className="descricao">{carro.descricao}</p>}
 
             <div className="caixa-lance">
@@ -127,6 +132,11 @@ export default function CarroDetalhe() {
                 {carro.usuarioMaiorLance
                   ? `Vencedor: ${carro.usuarioMaiorLance} 🏆`
                   : 'Nenhum lance foi dado.'}
+              </div>
+            ) : ehDono ? (
+              <div className="alerta-info">
+                Este é o seu anúncio, por isso você não pode dar lances nele.{' '}
+                {carro.totalLances === 0 && <Link to={`/carros/${carro.id}/editar`}>Editar anúncio</Link>}
               </div>
             ) : (
               <form className="form-lance" onSubmit={handleLance}>
